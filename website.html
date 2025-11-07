@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rockstart Digital — Professional Digital Agency</title>
+  <meta name="description" content="Professional modern digital agency — design, web development, systems & consultancy." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #f7fbff;
+      --primary: #0d6efd;
+      --accent: #6f42c1;
+      --muted: #6b7280;
+      --card: rgba(255,255,255,0.72);
+      --glass-border: rgba(255,255,255,0.45);
+      --max: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#0f1724;-webkit-font-smoothing:antialiased}
+    body{
+      background: linear-gradient(180deg,#eaf4ff 0%, #f8fbff 40%, #ffffff 100%);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+    }
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header.site-header{position:sticky;top:0;z-index:60;backdrop-filter:blur(6px);background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.75));border-bottom:1px solid rgba(15,23,42,0.04)}
+    .site-header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .brand-logo{width:44px;height:44px;object-fit:cover;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--accent));display:inline-block}
+    .brand-name{font-weight:700}
+    nav.main-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav.main-nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav.main-nav a:hover{color:var(--primary);background:rgba(13,110,253,0.06)}
+
+    /* HERO */
+    .hero{min-height:68vh;display:grid;place-items:center;padding:56px 0;position:relative;overflow:hidden;border-bottom:1px solid rgba(15,23,42,0.03)}
+    .hero-inner{display:grid;grid-template-columns:1fr 520px;gap:36px;align-items:center;width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+    .hero-left h1{font-size:clamp(1.6rem,3.6vw,2.7rem);margin:0 0 16px;color:#fff;line-height:1.05}
+    .hero-left p{margin:0 0 20px;color:rgba(255,255,255,0.92);font-size:1.02rem}
+    .hero{background:linear-gradient(120deg,var(--primary), #5b3dd1);color:#fff}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;font-weight:600}
+    .btn-primary{background:#fff;color:var(--primary)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.95)}
+    .hero-right{position:relative}
+    .hero-decor-img {
+      position: absolute;
+      top: -24px;
+      right: 24px;
+      width: 280px; /* increased from 160px */
+      max-width: 45%; /* increased from 34% */
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 20px 50px rgba(2,6,23,0.18);
+      background: linear-gradient(180deg,rgba(255,255,255,0.08),transparent);
+      object-fit: cover;
+      z-index: 4;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    /* Optional: add hover effect */
+    .hero-decor-img:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .hero-decor-img {
+        width: 220px;
+        top: -20px;
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-decor-img {
+        width: 180px;
+        top: -16px;
+        right: 16px;
+      }
+    }
+
+    .hero-visual{
+      width:100%;
+      max-width:480px;
+      border-radius:14px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      box-shadow:0 20px 50px rgba(2,6,23,0.24);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .hero-visual img{width:100%;height:auto;border-radius:10px;display:block;object-fit:cover}
+
+    /* SERVICES */
+    .section{padding:64px 0}
+    .section .wrap{padding:0 20px}
+    .section-head{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+    .section-head h2{margin:0;font-size:1.5rem}
+    .muted{color:var(--muted)}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media (max-width:992px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.hero-inner{grid-template-columns:1fr;gap:22px}.services-grid{grid-template-columns:1fr}}
+
+    .service-card{
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.06);
+      transition:transform .35s,box-shadow .35s,background .35s,color .35s;
+      border:1px solid var(--glass-border);
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+    .service-card svg{flex:0 0 52px;height:52px;border-radius:10px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));box-shadow:0 6px 16px rgba(2,6,23,0.06)}
+    .service-card h3{margin:0;font-size:1.05rem}
+    .service-card p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+    /* glass hover effect */
+    .service-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 22px 60px rgba(2,6,23,0.18);
+      background:linear-gradient(180deg, rgba(13,110,253,0.12), rgba(111,66,193,0.07));
+      color:#fff;
+    }
+    .service-card:hover p{color:rgba(255,255,255,0.9)}
+    .service-card:hover svg{background:linear-gradient(90deg,#fff,rgba(255,255,255,0.95));}
+
+    /* PORTFOLIO */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:992px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.gallery{grid-template-columns:1fr}}
+    .work{border-radius:10px;overflow:hidden;box-shadow:0 12px 36px rgba(2,6,23,0.08);background:#fff}
+    .work img{width:100%;display:block;height:220px;object-fit:cover}
+
+    /* TEAM */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+    @media (max-width:992px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.team-grid{grid-template-columns:1fr}}
+    .team-card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06);text-align:center}
+    .team-img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 340px;gap:26px}
+    @media (max-width:992px){.contact-grid{grid-template-columns:1fr}}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #e6eef9;margin-bottom:12px}
+    .contact-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+
+    /* FOOTER */
+    footer.site-footer{padding:30px 0;border-top:1px solid rgba(2,6,23,0.04);background:transparent;margin-top:36px}
+    .site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    @media (max-width:768px){.site-footer .wrap{flex-direction:column;text-align:center}}
+
+    /* small helpers */
+    .text-center{text-align:center}
+    .mb-2{margin-bottom:8px}
+    .mb-3{margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Rockstart<span>Digital</span></span>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#works">Portofolio</a></li>
+          <li><a href="#team">Tim</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1 class="hero-title">Professional digital solutions that scale your business.</h1>
+          <p class="hero-sub">We design & build websites, apps, and systems — from concept to launch. Premium UI/UX, reliable engineering, fast delivery.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Request Proposal</a>
+            <a class="btn btn-ghost" href="#works">See Work</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- dekor: gambar grafik di pojok kanan atas hero -->
+          <img src="./asset/grafik.jpg.jpg" alt="Grafik" class="hero-decor-img" />
+          <div class="hero-visual" role="img" aria-label="Illustration of digital services">
+            <!-- placeholder image: replace with asset/hero.jpg -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-heading">Layanan Kami</h2>
+          <p class="muted">End-to-end digital services — design, development, deployment, and maintenance.</p>
+        </div>
+
+        <div class="services-grid" role="list">
+          <article class="service-card" role="listitem" aria-label="Web Development">
+            <!-- icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="14" rx="2" stroke="#0f1724" stroke-width="1.6" fill="none"/>
+              <path d="M6 8h12M6 12h6" stroke="#0f1724" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>Pengembangan Website</h3>
+              <p>Membangun website responsif, cepat, dan SEO-friendly — e-commerce, company profile, hingga dashboard kompleks.</p>
+            </div>
+          </article>
+
+          <article class="service-card" role="listitem" aria-label="Design">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="8" r="3" stroke="#0f1724" stroke-width="1.6" fill="none"/>
+              <path d="M4 20c4-4 8-4 16 0" stroke="#0f1724" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>Desain UI/UX & Branding</h3>
+              <p>UI kits, prototipe interaktif, serta identitas visual yang kuat dan konsisten untuk merek Anda.</p>
+            </div>
+          </article>
+
+          <article class="service-card" role="listitem" aria-label="IoT">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="3" width="16" height="10" rx="2" stroke="#0f1724" stroke-width="1.6"/>
+              <path d="M8 14v3a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3" stroke="#0f1724" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>Sistem & IoT</h3>
+              <p>Integrasi perangkat, monitoring, dan dashboard real-time untuk operasi dan otomasi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works" class="section alt" aria-labelledby="works-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="works-heading">Portofolio</h2>
+          <p class="muted">Selected projects showcasing design, engineering and product thinking.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="work"><img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6fc6f3f3a9b1d9a1f1c2a9f8b2a6d3c5" alt="Project 1"><figcaption class="mb-2 text-center muted">Company profile • Redesign</figcaption></figure>
+          <figure class="work"><img src="https://images.unsplash.com/photo-1526378722613-8b9c5bdc1b4f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c8a1f3d5b2a3e6f7d1c2b8a9f3d4e6c" alt="Project 2"><figcaption class="mb-2 text-center muted">IoT Dashboard • Monitoring</figcaption></figure>
+          <figure class="work"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b1c2d3a4e5f6b7c8d9a0b1c2d3e4f5a" alt="Project 3"><figcaption class="mb-2 text-center muted">Brand & Campaign • Social</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section" aria-labelledby="team-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="team-heading">Tim Kami</h2>
+          <p class="muted">Small team, big impact — design, frontend, backend.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card"><img class="team-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc123" alt="Team member"><h4>Wahyu Hidayat</h4><p class="muted small">Founder & UX Designer</p></div>
+          <div class="team-card"><img class="team-img" src="https://images.unsplash.com/photo-1545996124-1c90d8b1b6a8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=def456" alt="Team member"><h4>Fitri</h4><p class="muted small">Frontend Developer</p></div>
+          <div class="team-card"><img class="team-img" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi789" alt="Team member"><h4>Aditya</h4><p class="muted small">Backend & DevOps</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contact-heading">Kontak</h2>
+          <p class="muted">Tertarik bekerja sama? Isi form singkat ini.</p>
+        </div>
+
+        <div class="contact-grid">
+          <form id="contactForm" class="contact-form" aria-label="Contact form">
+            <label for="name">Nama</label>
+            <input id="name" name="name" type="text" required placeholder="Nama lengkap">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="email@domain.com">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Jelaskan kebutuhan Anda"></textarea>
+
+            <div class="form-row" style="display:flex;gap:12px">
+              <button class="btn btn-primary" type="submit">Kirim Pesan</button>
+              <button class="btn" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside class="contact-card">
+            <div class="contact-card" style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)">
+              <h4>Informasi Kontak</h4>
+              <p class="muted">Email: hello@rockstart.digital<br>Tel: +62 812-3456-7890</p>
+              <p class="muted small">Senin–Jumat, 09:00–17:00 • Kota Serang, Banten</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>© <span id="year"></span> Rockstart Digital</div>
+      <div class="muted">Built with care • Contact us for collaboration</div>
+    </div>
+  </footer>
+
+  <script>
+    // small interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // contact form demo
+    const contactForm = document.getElementById('contactForm');
+    contactForm?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Terima kasih — pesanmu sudah terkirim!');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
